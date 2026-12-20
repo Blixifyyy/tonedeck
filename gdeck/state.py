@@ -1,12 +1,12 @@
-"""Persistent settings and profiles (JSON under ~/.config/tonedeck)."""
+"""Persistent settings and profiles (JSON under ~/.config/gdeck)."""
 import copy
 import json
 import os
 import re
 from pathlib import Path
 
-CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "tonedeck"
-CACHE_DIR = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "tonedeck"
+CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "gdeck"
+CACHE_DIR = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "gdeck"
 STATE_FILE = CONFIG_DIR / "state.json"
 PROFILE_DIR = CONFIG_DIR / "profiles"
 CHAIN_DIR = CONFIG_DIR / "chains"

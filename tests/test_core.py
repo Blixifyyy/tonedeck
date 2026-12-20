@@ -6,7 +6,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 os.environ["XDG_CONFIG_HOME"] = tempfile.mkdtemp()
 
-from tonedeck import audio, chains, presets, spajson, state  # noqa: E402
+from gdeck import audio, chains, presets, spajson, state  # noqa: E402
 
 
 def dev(name, desc, kind="sink", **props):
@@ -30,7 +30,7 @@ class Matching(unittest.TestCase):
         self.assertEqual(voice.name, "usb-Astro_A50-b")
 
     def test_overrides_and_ignore_own_nodes(self):
-        sinks = [dev(chains.HEADSET_SINK, "A50 Game (Tonedeck EQ)"),
+        sinks = [dev(chains.HEADSET_SINK, "A50 Game (GDeck EQ)"),
                  dev("x", "ASTRO A50 Game"), dev("y", "Speakers")]
         game, voice = audio.find_headset(sinks)
         self.assertEqual(game.name, "x")
@@ -93,7 +93,7 @@ class State(unittest.TestCase):
         self.assertNotIn("Gaming", state.list_profiles())
 
     def test_balance(self):
-        from tonedeck.core import Core
+        from gdeck.core import Core
         c = Core()
         c.state["headset"].update(master=80, balance=50)
         self.assertEqual(c.headset_levels(), (80, 40))

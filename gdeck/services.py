@@ -1,9 +1,9 @@
 """Keep filter chains running.
 
-With a systemd user session each chain is a `tonedeck-chain@<name>` unit tied
+With a systemd user session each chain is a `gdeck-chain@<name>` unit tied
 to pipewire.service, so it survives logout/reboot and PipeWire restarts.
 Without systemd, chains run as detached child processes (re-run
-`tonedeck apply` at login to bring them back).
+`gdeck apply` at login to bring them back).
 """
 import os
 import shutil
@@ -14,7 +14,7 @@ from pathlib import Path
 from .state import CACHE_DIR, CHAIN_DIR, CONFIG_DIR
 
 UNIT_DIR = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "systemd" / "user"
-UNIT_NAME = "tonedeck-chain@.service"
+UNIT_NAME = "gdeck-chain@.service"
 
 
 def _pipewire():
@@ -42,7 +42,7 @@ def has_systemd():
 
 def _unit_text():
     return f"""[Unit]
-Description=Tonedeck audio chain (%i)
+Description=GDeck audio chain (%i)
 After=pipewire.service pipewire-pulse.service wireplumber.service
 BindsTo=pipewire.service
 
@@ -67,7 +67,7 @@ def _ensure_unit():
 
 
 def _unit(name):
-    return f"tonedeck-chain@{name}.service"
+    return f"gdeck-chain@{name}.service"
 
 
 # --------------------------------------------------------------------------- fallback

@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Install Tonedeck for the current user (no root needed).
+# Install GDeck for the current user (no root needed).
 set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")" && pwd)"
-PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/tonedeck"
+PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/gdeck"
 BIN="$HOME/.local/bin"
 APPS="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 
 if [[ "${1:-}" == "--uninstall" ]]; then
-    "$BIN/tonedeck" uninstall-services 2>/dev/null || true
-    rm -rf "$PREFIX" "$BIN/tonedeck" "$APPS/io.github.tonedeck.Tonedeck.desktop"
-    echo "Removed Tonedeck. Settings are kept in ~/.config/tonedeck (delete it to reset)."
+    "$BIN/gdeck" uninstall-services 2>/dev/null || true
+    rm -rf "$PREFIX" "$BIN/gdeck" "$APPS/io.github.gdeck.GDeck.desktop"
+    echo "Removed GDeck. Settings are kept in ~/.config/gdeck (delete it to reset)."
     exit 0
 fi
 
@@ -38,29 +38,29 @@ if ((${#missing[@]})); then
 fi
 
 mkdir -p "$PREFIX" "$BIN" "$APPS"
-rm -rf "$PREFIX/tonedeck"
-cp -r "$SRC/tonedeck" "$PREFIX/"
+rm -rf "$PREFIX/gdeck"
+cp -r "$SRC/gdeck" "$PREFIX/"
 find "$PREFIX" -name __pycache__ -prune -exec rm -rf {} +
 
-cat > "$BIN/tonedeck" <<EOF
+cat > "$BIN/gdeck" <<EOF
 #!/bin/sh
-PYTHONPATH="$PREFIX\${PYTHONPATH:+:\$PYTHONPATH}" exec $PY -m tonedeck "\$@"
+PYTHONPATH="$PREFIX\${PYTHONPATH:+:\$PYTHONPATH}" exec $PY -m gdeck "\$@"
 EOF
-chmod +x "$BIN/tonedeck"
+chmod +x "$BIN/gdeck"
 
-cat > "$APPS/io.github.tonedeck.Tonedeck.desktop" <<EOF
+cat > "$APPS/io.github.gdeck.GDeck.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Tonedeck
+Name=GDeck
 Comment=Headset EQ, mic effects and audio routing
-Exec=$BIN/tonedeck
+Exec=$BIN/gdeck
 Icon=audio-headphones
 Categories=AudioVideo;Audio;Settings;
 Keywords=headset;eq;equalizer;microphone;astro;yeti;
 EOF
 
-echo "Installed. Launch “Tonedeck” from your app menu, or run: tonedeck"
-case ":$PATH:" in *":$BIN:"*) ;; *) echo "(add $BIN to your PATH to use the tonedeck command)";; esac
+echo "Installed. Launch “GDeck” from your app menu, or run: gdeck"
+case ":$PATH:" in *":$BIN:"*) ;; *) echo "(add $BIN to your PATH to use the gdeck command)";; esac
 
 echo
 for opt in librnnoise_ladspa.so:"noise suppression (noise-suppression-for-voice)" \

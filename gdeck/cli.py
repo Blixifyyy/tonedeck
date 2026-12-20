@@ -6,7 +6,7 @@ from . import __version__
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="tonedeck",
+    p = argparse.ArgumentParser(prog="gdeck",
                                 description="Headset & mic control for Linux (PipeWire).")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd")

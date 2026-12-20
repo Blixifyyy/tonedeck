@@ -9,12 +9,12 @@ from pathlib import Path
 from . import presets, spajson
 from .state import CHAIN_DIR
 
-HEADSET_SINK = "tonedeck_headset_eq"          # virtual sink apps play into
-HEADSET_OUT = "tonedeck_headset_eq_out"       # its output stream -> A50 Game
-MIC_IN = "tonedeck_mic_in"                    # capture stream from the Yeti
-MIC_SOURCE = "tonedeck_mic"                   # virtual processed mic
-MONITOR_IN = "tonedeck_monitor_in"
-MONITOR_OUT = "tonedeck_monitor_out"
+HEADSET_SINK = "gdeck_headset_eq"          # virtual sink apps play into
+HEADSET_OUT = "gdeck_headset_eq_out"       # its output stream -> A50 Game
+MIC_IN = "gdeck_mic_in"                    # capture stream from the Yeti
+MIC_SOURCE = "gdeck_mic"                   # virtual processed mic
+MONITOR_IN = "gdeck_monitor_in"
+MONITOR_OUT = "gdeck_monitor_out"
 
 # --------------------------------------------------------------------------- LADSPA plugins
 
@@ -111,8 +111,8 @@ def headset_conf(game_sink, bands):
     for i, (f, g) in enumerate(zip(presets.HEADSET_FREQS, bands), 1):
         nodes.append(_bq(f"band{i}", "bq_peaking", f, presets.HEADSET_Q, g))
     return _conf({"name": "libpipewire-module-filter-chain", "args": {
-        "node.description": "A50 Game (Tonedeck EQ)",
-        "media.name": "A50 Game (Tonedeck EQ)",
+        "node.description": "A50 Game (GDeck EQ)",
+        "media.name": "A50 Game (GDeck EQ)",
         "filter.graph": _graph(nodes),
         "audio.channels": 2,
         "audio.position": ["FL", "FR"],
@@ -172,8 +172,8 @@ def mic_conf(mic_source, m):
                                   "Knee radius (dB)": 6.0, "Makeup gain (dB)": 0.0}})
     nodes.append(_bq("out", "bq_highshelf", 0, 1.0, m["output_gain"]))
     return _conf({"name": "libpipewire-module-filter-chain", "args": {
-        "node.description": "Yeti (Tonedeck processed)",
-        "media.name": "Yeti (Tonedeck processed)",
+        "node.description": "Yeti (GDeck processed)",
+        "media.name": "Yeti (GDeck processed)",
         "filter.graph": _graph(nodes),
         "audio.rate": 48000,
         "audio.channels": 1,
@@ -189,7 +189,7 @@ def mic_conf(mic_source, m):
 
 def monitor_conf(source, sink):
     return _conf({"name": "libpipewire-module-loopback", "args": {
-        "node.description": "Tonedeck mic monitor",
+        "node.description": "GDeck mic monitor",
         "audio.channels": 1,
         "audio.position": ["MONO"],
         "capture.props": {"node.name": MONITOR_IN, "node.passive": True,

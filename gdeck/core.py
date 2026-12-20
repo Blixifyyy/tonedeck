@@ -80,7 +80,7 @@ class Core:
                 self.apply_eq_default()
             else:
                 raise RuntimeError("The EQ sink didn't appear. Check `journalctl --user -u "
-                                   "tonedeck-chain@headset`.")
+                                   "gdeck-chain@headset`.")
         else:
             was_default = audio.get_default("sink") == chains.HEADSET_SINK
             services.stop("headset")
@@ -130,7 +130,7 @@ class Core:
             services.restart("mic")
             if not self._wait_for("source", chains.MIC_SOURCE):
                 raise RuntimeError("The processed mic didn't appear. Check `journalctl --user "
-                                   "-u tonedeck-chain@mic`.")
+                                   "-u gdeck-chain@mic`.")
             self.apply_mic_default()
         else:
             was_default = audio.get_default("source") == chains.MIC_SOURCE

@@ -25,7 +25,7 @@ class LevelMeter:
             self.proc = subprocess.Popen(
                 ["parec", f"--device={source}", "--format=s16le", "--channels=1",
                  f"--rate={self.RATE}", "--raw", "--latency-msec=30",
-                 "--client-name=tonedeck-meter", "--stream-name=Level meter"],
+                 "--client-name=gdeck-meter", "--stream-name=Level meter"],
                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         except FileNotFoundError:
             self.proc = None

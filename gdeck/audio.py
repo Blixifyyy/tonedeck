@@ -47,7 +47,7 @@ class Device:
 
     @property
     def is_ours(self):
-        return self.name.startswith("tonedeck_")
+        return self.name.startswith("gdeck_")
 
     @property
     def text(self):
@@ -104,7 +104,7 @@ def streams():
     out = []
     for s in _pactl_json("sink-inputs"):
         p = s.get("properties") or {}
-        if str(p.get("node.name", "")).startswith("tonedeck_"):
+        if str(p.get("node.name", "")).startswith("gdeck_"):
             continue
         app = p.get("application.name") or p.get("application.process.binary") or "Unknown"
         out.append(Stream(index=s.get("index", -1), sink=s.get("sink", -1), app=app,

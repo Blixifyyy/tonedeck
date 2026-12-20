@@ -12,7 +12,7 @@ from . import audio, chains, headsetctl, presets, services, state  # noqa: E402
 from .core import Core  # noqa: E402
 from .meter import LevelMeter  # noqa: E402
 
-APP_ID = "io.github.tonedeck.Tonedeck"
+APP_ID = "io.github.gdeck.GDeck"
 CUSTOM = "Custom"
 
 
@@ -118,7 +118,7 @@ def pct(v):
 
 class Window(Adw.ApplicationWindow):
     def __init__(self, app, core):
-        super().__init__(application=app, title="Tonedeck", default_width=860, default_height=820)
+        super().__init__(application=app, title="GDeck", default_width=860, default_height=820)
         self.core = core
         self.quiet = False            # True while we set widgets programmatically
         self.worker = Worker(self.toast)
@@ -200,7 +200,7 @@ class Window(Adw.ApplicationWindow):
 
         g = Adw.PreferencesGroup(title="Equalizer",
                                  description="A 10-band EQ applied to the A50 Game output.")
-        r, self.sw_eq = switch_row("Enable EQ", "Adds an “A50 Game (Tonedeck EQ)” output",
+        r, self.sw_eq = switch_row("Enable EQ", "Adds an “A50 Game (GDeck EQ)” output",
                                    h["eq_enabled"], self.on_eq_enabled)
         g.add(r)
         r, self.sw_eq_default = switch_row("Use EQ as default output",
@@ -287,7 +287,7 @@ class Window(Adw.ApplicationWindow):
 
         g = Adw.PreferencesGroup(
             title="Voice effects",
-            description="Creates a “Yeti (Tonedeck processed)” mic. Pick it in Discord, OBS, "
+            description="Creates a “Yeti (GDeck processed)” mic. Pick it in Discord, OBS, "
                         "games, or make it the default below.")
         r, self.sw_proc = switch_row("Enable voice effects", "", m["processing"], self.on_proc)
         g.add(r)
@@ -470,7 +470,7 @@ class Window(Adw.ApplicationWindow):
             ("Compressor (swh-plugins)", bool(sc), "Optional: swh-plugins"),
             ("HeadsetControl", headsetctl.available(), "Optional: battery & sidetone"),
             ("systemd user session", services.has_systemd(),
-             "Chains run as child processes; run `tonedeck apply` at login"),
+             "Chains run as child processes; run `gdeck apply` at login"),
         ]:
             r = _row(Adw.ActionRow, title=title, subtitle=(rn if "RNNoise" in title and rn else
                                                      sc if "swh" in title and sc else

@@ -1,4 +1,4 @@
-# Tonedeck
+# GDeck
 
 A G Hub-style control panel for Linux, built for an **Astro A50** headset and a
 **Blue Yeti** mic. It runs on PipeWire, the default sound server on current
@@ -8,7 +8,7 @@ Fedora, Ubuntu, Arch, Mint, Pop!_OS and others.
 
 ## What it does
 
-| G Hub feature | Tonedeck |
+| G Hub feature | GDeck |
 |---|---|
 | Headset EQ & presets | 10-band EQ (Flat, Bass Boost, FPS Footsteps, Music, Movie, Voice Clarity, Treble Boost, Custom), adjusted live with automatic anti-clipping preamp |
 | Game / Chat mix | Master volume + Chat/Game balance across the A50's two outputs |
@@ -19,8 +19,8 @@ Fedora, Ubuntu, Arch, Mint, Pop!_OS and others.
 | Profiles | Save/load named setups (Gaming, Music, Streaming…) |
 | Battery, sidetone | Via [HeadsetControl](https://github.com/Sapd/HeadsetControl), *if* it supports your A50 generation |
 
-The effects show up as ordinary audio devices: **“A50 Game (Tonedeck EQ)”** and
-**“Yeti (Tonedeck processed)”**. Tonedeck can make them your defaults, or you
+The effects show up as ordinary audio devices: **“A50 Game (GDeck EQ)”** and
+**“Yeti (GDeck processed)”**. GDeck can make them your defaults, or you
 can pick them in Discord, OBS, Steam, etc. They run as systemd user services
 tied to PipeWire, so they keep working after you close the window and come
 back after a reboot.
@@ -46,35 +46,35 @@ back after a reboot.
 
 3. **Battery/sidetone (optional):** install `headsetcontrol`.
 
-4. Install Tonedeck itself (per-user, no root):
+4. Install GDeck itself (per-user, no root):
 
    ```bash
    ./install.sh
    ```
 
-   Launch **Tonedeck** from your app menu or run `tonedeck`. Uninstall with
+   Launch **GDeck** from your app menu or run `gdeck`. Uninstall with
    `./install.sh --uninstall`.
 
 ## Command line
 
 ```
-tonedeck                 # open the window
-tonedeck status          # detected devices and what's running
-tonedeck apply           # re-apply saved settings
-tonedeck eq "Bass Boost" # switch headset EQ preset
-tonedeck profile list|save|load|delete NAME
-tonedeck uninstall-services
+gdeck                 # open the window
+gdeck status          # detected devices and what's running
+gdeck apply           # re-apply saved settings
+gdeck eq "Bass Boost" # switch headset EQ preset
+gdeck profile list|save|load|delete NAME
+gdeck uninstall-services
 ```
 
 ## Notes and limitations
 
-* **Detection:** Tonedeck looks for outputs named "A50"/"Astro" (split into Game
+* **Detection:** GDeck looks for outputs named "A50"/"Astro" (split into Game
   vs Voice by name) and an input named "Yeti". The names differ between A50
   generations and distros. If it picks the wrong one, set it on the
   **Devices** page.
 * **A50 onboard features** (the base station's own EQ presets, Dolby, the
   headset-mic noise gate) use Astro's private USB protocol, which only
-  HeadsetControl partly implements. Tonedeck's EQ runs in software on your PC,
+  HeadsetControl partly implements. GDeck's EQ runs in software on your PC,
   which works on every A50 generation. Leave the A50's own EQ preset on its
   most neutral setting so the two don't stack.
 * The Yeti's **pattern knob** and **headphone-monitor mix** are analogue and
@@ -82,8 +82,8 @@ tonedeck uninstall-services
 * For the A50's physical Game/Chat buttons to work as intended, route voice apps
   (Discord, TeamSpeak) to **A50 Voice** on the App Routing page, or in the app's
   own settings.
-* Generated configs: `~/.config/tonedeck/chains/*.conf`. Logs:
-  `journalctl --user -u 'tonedeck-chain@*'`.
+* Generated configs: `~/.config/gdeck/chains/*.conf`. Logs:
+  `journalctl --user -u 'gdeck-chain@*'`.
 
 ## Tests
 
